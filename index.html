@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proteja Sua Usina Solar | Monitoramento Inteligente</title>
+  <meta name="description" content="Monitore sua usina 24/7. Descubra perdas antes que virem prejuízo. Garanta compensação correta. Simples, transparente e eficaz.">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #FFB800;
+      --primary-dark: #E6A500;
+      --success: #10B981;
+      --dark: #0F172A;
+      --dark-light: #1A2847;
+      --text: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --border: #334155;
+      --bg-gradient: linear-gradient(135deg, #0F172A 0%, #1A2847 100%);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), #FFC107);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #000;
+      box-shadow: 0 10px 30px rgba(255, 184, 0, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(255, 184, 0, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--primary);
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+    }
+
+    .hero-content h1 .highlight {
+      background: linear-gradient(135deg, var(--primary), #FFC107);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 400px;
+    }
+
+    .hero-card {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      width: 280px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .hero-card:nth-child(1) {
+      top: 0;
+      left: 0;
+      animation-delay: 0s;
+    }
+
+    .hero-card:nth-child(2) {
+      top: 120px;
+      right: 0;
+      animation-delay: 1s;
+    }
+
+    .hero-card:nth-child(3) {
+      bottom: 0;
+      left: 50px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .card-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* BENEFITS */
+    .benefits {
+      max-width: 1400px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .benefit-card {
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.05), rgba(16, 185, 129, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 184, 0, 0.3);
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.1), rgba(16, 185, 129, 0.1));
+    }
+
+    .benefit-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .benefit-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .benefit-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* PILLARS */
+    .pillars {
+      max-width: 1400px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .pillar {
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.08), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .pillar:hover {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.15), rgba(16, 185, 129, 0.15));
+      transform: translateY(-10px);
+    }
+
+    .pillar-number {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--success));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .pillar h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .pillar-question {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .pillar p {
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* PILLAR DETAILS */
+    .pillar-details {
+      max-width: 1400px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .pillar-detail-section {
+      margin-bottom: 4rem;
+    }
+
+    .pillar-detail-header {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .pillar-detail-number {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--success));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .pillar-detail-content h3 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+    }
+
+    .pillar-detail-content p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    .pillar-detail-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .detail-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .detail-item h4 {
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .detail-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* PLANS */
+    .plans {
+      max-width: 1400px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .plan-card {
+      background: linear-gradient(135deg, rgba(26, 40, 71, 0.5), rgba(26, 40, 71, 0.3));
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.1), rgba(26, 40, 71, 0.5));
+      transform: scale(1.05);
+    }
+
+    .plan-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-10px);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #000;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .plan-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      padding: 0.75rem 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .plan-features li::before {
+      content: '✓';
+      color: var(--success);
+      font-weight: 700;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .plan-ideal {
+      background: rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .plan-ideal-label {
+      font-size: 0.75rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-ideal p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .plan-cta {
+      margin-top: 1.5rem;
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* COMPARISON TABLE */
+    .comparison {
+      max-width: 1400px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 2rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1.25rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px solid rgba(255, 184, 0, 0.3);
+      color: var(--primary);
+    }
+
+    td {
+      padding: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.95rem;
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .check {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .uncheck {
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+
+    .table-section-header {
+      background: rgba(255, 184, 0, 0.15) !important;
+      color: var(--primary) !important;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+    }
+
+    .table-section-header td {
+      border-bottom: 1px solid rgba(255, 184, 0, 0.3) !important;
+    }
+
+    /* BPO */
+    .bpo {
+      max-width: 1400px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .bpo-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+      align-items: center;
+    }
+
+    .bpo-card {
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.1), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .bpo-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .bpo-card ul {
+      list-style: none;
+    }
+
+    .bpo-card li {
+      padding: 0.75rem 0;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .bpo-card li::before {
+      content: '→';
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .bpo-card .btn {
+      margin-top: 1.5rem;
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* CTA FINAL */
+    .final-cta {
+      max-width: 1400px;
+      margin: 6rem auto;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, rgba(255, 184, 0, 0.1), rgba(16, 185, 129, 0.1));
+      border: 2px solid rgba(255, 184, 0, 0.3);
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    .final-cta p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+
+    .final-cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer {
+      max-width: 1400px;
+      margin: 4rem auto 0;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 3rem 1rem;
+        gap: 2rem;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plan-card.featured {
+        transform: scale(1);
+      }
+
+      .bpo-content {
+        grid-template-columns: 1fr;
+      }
+
+      .final-cta-buttons {
+        flex-direction: column;
+      }
+
+      .final-cta-buttons .btn {
+        width: 100%;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .pillar-detail-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .pillar-detail-list {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">☀️</div>
+        <span>Grupo ISO</span>
+      </div>
+      <nav>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#pilares">Como funciona</a>
+        <a href="#detalhes">Serviços</a>
+        <a href="#planos">Planos</a>
+        <a href="#comparacao">Comparação</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-primary">Falar com especialista</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Você está perdendo dinheiro<br><span class="highlight">e nem sabe</span></h1>
+      <p>Enquanto você dorme, sua usina solar pode estar gerando menos do que deveria. Falhas silenciosas, compensação errada na fatura, rendimento abaixo do esperado. Tudo acontecendo sem você perceber.</p>
+      
+      <div class="hero-cta">
+        <a href="#planos" class="btn btn-primary">Quero proteger meu investimento</a>
+        <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-secondary">Enviar fatura + print</a>
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem;">
+        ✓ Análise inicial sem compromisso<br>
+        ✓ Resposta em até 2 horas
+      </p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="card-label">Equipamento</div>
+        <div class="card-value">Monitorado</div>
+        <div class="card-text">Sua usina funciona bem?</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-label">Investimento</div>
+        <div class="card-value">Protegido</div>
+        <div class="card-text">Seu dinheiro está rendendo?</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-label">Fatura</div>
+        <div class="card-value">Verificada</div>
+        <div class="card-text">Compensação correta?</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFÍCIOS -->
+  <section class="benefits" id="beneficios">
+    <div class="section-header">
+      <h2>Por que a maioria das usinas não rende o que deveria?</h2>
+      <p>Não é culpa sua. É que falta alguém olhando de verdade.</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">👁️</div>
+        <h3>Ninguém vê os problemas</h3>
+        <p>Seu inversor pode estar falhando e você só descobre quando a conta chega. Sujidade, queda de performance, strings com problema — tudo passa despercebido. Você perde dinheiro todo mês sem perceber.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">📋</div>
+        <h3>A fatura é uma caixa preta</h3>
+        <p>Compensação não bate com o que você gerou. Leitura errada, saldo confuso, contas remotas que ninguém entende. Você paga a conta sem saber se está certa.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">❓</div>
+        <h3>Você não sabe se vale a pena</h3>
+        <p>O investimento está entregando o retorno esperado? Quanto você economizou de verdade? Seu retorno está no prazo? Sem dados confiáveis, é impossível saber.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILARES -->
+  <section class="pillars" id="pilares">
+    <div class="section-header">
+      <h2>A gente cuida da sua usina como se fosse nossa</h2>
+      <p>Monitoramento que funciona em 3 pilares.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-number">1</div>
+        <h3>Equipamento</h3>
+        <div class="pillar-question">Sua usina funciona bem?</div>
+        <p>Não deixamos problema técnico passar despercebido. Falha, sujidade, queda de performance — a gente avisa antes que vire prejuízo.</p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-number">2</div>
+        <h3>Investimento</h3>
+        <div class="pillar-question">Seu dinheiro está rendendo?</div>
+        <p>Você sabe exatamente quanto economizou, quanto perdeu, e se o retorno está no prazo. Sem mistério, sem surpresa.</p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-number">3</div>
+        <h3>Fatura</h3>
+        <div class="pillar-question">A compensação chega correta?</div>
+        <p>Conferimos tudo: leitura, saldo, contas remotas. Se algo estiver errado, a gente arruma para você.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETALHES DOS SERVIÇOS -->
+  <section class="pillar-details" id="detalhes">
+    <div class="section-header">
+      <h2>O que cada pilar entrega</h2>
+      <p>Descrição completa dos serviços e benefícios.</p>
+    </div>
+
+    <!-- PILAR 1 -->
+    <div class="pillar-detail-section">
+      <div class="pillar-detail-header">
+        <div class="pillar-detail-number">1</div>
+        <div class="pillar-detail-content">
+          <h3>Pilar 1: Equipamento</h3>
+          <p>Monitoramento técnico completo da sua usina solar. Identificamos problemas antes que virem prejuízo.</p>
+        </div>
+      </div>
+
+      <div class="pillar-detail-list">
+        <div class="detail-item">
+          <h4>📊 Relatório Técnico Mensal</h4>
+          <p>Análise completa da performance da usina. Você recebe um documento detalhado com todos os dados técnicos, histórico de funcionamento e recomendações.</p>
+        </div>
+        <div class="detail-item">
+          <h4>⚡ Monitoramento de MPPT, Strings e Inversor</h4>
+          <p>Acompanhamento contínuo de cada componente. Detectamos falhas, quedas de performance e anomalias que podem estar custando dinheiro.</p>
+        </div>
+        <div class="detail-item">
+          <h4>🔍 Detecção de Sujidade</h4>
+          <p>Identificamos quando a usina está gerando menos por sujidade. Você sabe exatamente quando é hora de limpar e quanto está perdendo.</p>
+        </div>
+        <div class="detail-item">
+          <h4>📈 Histórico e Evolução</h4>
+          <p>Você tem acesso a todo o histórico de performance. Vê claramente como a usina está evoluindo ao longo do tempo.</p>
+        </div>
+        <div class="detail-item">
+          <h4>🚨 Alertas Automáticos</h4>
+          <p>Recebe notificações imediatas quando algo sai do normal. Não deixamos problema passar despercebido.</p>
+        </div>
+        <div class="detail-item">
+          <h4>🔬 Auditorias Técnicas (Plano Ouro)</h4>
+          <p>Análise profunda trimestral com curvas de eficiência, padrões de falha e recomendações técnicas detalhadas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILAR 2 -->
+    <div class="pillar-detail-section">
+      <div class="pillar-detail-header">
+        <div class="pillar-detail-number">2</div>
+        <div class="pillar-detail-content">
+          <h3>Pilar 2: Investimento</h3>
+          <p>Acompanhamento financeiro do seu investimento em energia solar. Você sabe exatamente se está rendendo.</p>
+        </div>
+      </div>
+
+      <div class="pillar-detail-list">
+        <div class="detail-item">
+          <h4>💰 Comparativo Projetado × Realizado</h4>
+          <p>Você vê lado a lado o que foi projetado e o que realmente está acontecendo. Sem surpresas, com transparência total.</p>
+        </div>
+        <div class="detail-item">
+          <h4>📊 Indicadores de Economia</h4>
+          <p>Relatório mensal mostrando quanto você economizou, quanto perdeu, e qual é o retorno acumulado do investimento.</p>
+        </div>
+        <div class="detail-item">
+          <h4>📉 Análise de Perdas</h4>
+          <p>Identificamos onde estão as perdas: técnicas, de compensação, de fatura. Você entende exatamente o que está impactando o retorno.</p>
+        </div>
+        <div class="detail-item">
+          <h4>📈 Evolução do Retorno</h4>
+          <p>Acompanhamento mês a mês de como o retorno está evoluindo. Você sabe se está no prazo ou se precisa de ajustes.</p>
+        </div>
+        <div class="detail-item">
+          <h4>🎯 Diagnóstico Trimestral (Plano Ouro)</h4>
+          <p>Análise profunda do investimento com recomendações de ações para melhorar o retorno.</p>
+        </div>
+        <div class="detail-item">
+          <h4>👥 Reunião de Explicação (Plano Ouro)</h4>
+          <p>Você conversa diretamente com nosso especialista para entender todos os números e tirar dúvidas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILAR 3 -->
+    <div class="pillar-detail-section">
+      <div class="pillar-detail-header">
+        <div class="pillar-detail-number">3</div>
+        <div class="pillar-detail-content">
+          <h3>Pilar 3: Fatura</h3>
+          <p>Gestão completa da sua fatura de energia. Garantimos que a compensação chega correta.</p>
+        </div>
+      </div>
+
+      <div class="pillar-detail-list">
+        <div class="detail-item">
+          <h4>✅ Verificação de Compensação</h4>
+          <p>Conferimos se a compensação que você gerou está sendo refletida corretamente na sua fatura. Nenhuma economia deixa de chegar.</p>
+        </div>
+        <div class="detail-item">
+          <h4>🔢 Conferência de Leitura e Saldo (Plano Ouro)</h4>
+          <p>Análise detalhada de cada leitura e saldo. Identificamos erros de leitura que podem estar custando dinheiro.</p>
+        </div>
+        <div class="detail-item">
+          <h4>🏢 Gestão de Contas Remotas (Plano Ouro)</h4>
+          <p>Se você tem múltiplas unidades ou contas remotas, a gente cuida de tudo. Rateios, redistribuição de créditos, tudo organizado.</p>
+        </div>
+        <div class="detail-item">
+          <h4>📞 Abertura de Chamados (Plano Ouro)</h4>
+          <p>Se encontramos problema na fatura, a gente abre chamado com a distribuidora. Você não precisa fazer nada.</p>
+        </div>
+        <div class="detail-item">
+          <h4>📋 Refaturamento (Plano Ouro)</h4>
+          <p>Se a fatura estiver errada, a gente solicita o refaturamento. Você recebe o crédito que merece.</p>
+        </div>
+        <div class="detail-item">
+          <h4>⚖️ Ouvidoria (Plano Ouro)</h4>
+          <p>Se houver cobranças indevidas ou problemas com a distribuidora, a gente atua em ouvidoria para resolver.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="plans" id="planos">
+    <div class="section-header">
+      <h2>Escolha o plano que faz sentido para você</h2>
+      <p>Três níveis, uma mesma lógica: proteger seu resultado. O que muda é quanto a gente entra para supervisionar, aprofundar e agir.</p>
+    </div>
+
+    <div class="plans-grid">
+      <!-- BRONZE -->
+      <div class="plan-card">
+        <div class="plan-badge">Bronze</div>
+        <h2 class="plan-name">Para quem quer controle</h2>
+        <p class="plan-desc">Dados confiáveis e documentação mensal. Você acompanha, mas sem supervisão ativa.</p>
+        
+        <ul class="plan-features">
+          <li>Relatório técnico mensal completo</li>
+          <li>Comparativo projetado × realizado</li>
+          <li>Histórico organizado e documentado</li>
+          <li>Acesso ao app do inversor (tempo real)</li>
+          <li>Alertas automáticos do sistema</li>
+          <li>Documentação para controle e rastreabilidade</li>
+        </ul>
+
+        <div class="plan-ideal">
+          <div class="plan-ideal-label">Ideal para</div>
+          <p>Quem quer dados confiáveis e documentação, mas não precisa de alguém olhando todo dia.</p>
+        </div>
+
+        <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-secondary plan-cta">Ver detalhes</a>
+      </div>
+
+      <!-- PRATA -->
+      <div class="plan-card featured">
+        <div class="plan-badge">Prata</div>
+        <h2 class="plan-name">Para quem quer proteção</h2>
+        <p class="plan-desc">Supervisão contínua. Aqui começa a proteção de verdade.</p>
+        
+        <ul class="plan-features">
+          <li>Tudo do Bronze +</li>
+          <li>Supervisão contínua da usina</li>
+          <li>Diagnóstico técnico mensal (MPPT, strings, inversor)</li>
+          <li>Detecção de queda de performance</li>
+          <li>Detecção de sujidade</li>
+          <li>Verificação básica de compensação na fatura</li>
+          <li>Suporte remoto para dúvidas técnicas</li>
+          <li>Alertas técnicos emitidos pela ISO</li>
+        </ul>
+
+        <div class="plan-ideal">
+          <div class="plan-ideal-label">Ideal para</div>
+          <p>Quem entendeu que prejuízo passa batido se ninguém estiver olhando. Proteção mensal ativa.</p>
+        </div>
+
+        <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-primary plan-cta">Orçar Prata</a>
+      </div>
+
+      <!-- OURO -->
+      <div class="plan-card">
+        <div class="plan-badge">Ouro</div>
+        <h2 class="plan-name">Para quem quer tranquilidade</h2>
+        <p class="plan-desc">Profundidade técnica + gestão completa da fatura. Patrimônio estratégico.</p>
+        
+        <ul class="plan-features">
+          <li>Tudo do Prata +</li>
+          <li>Auditoria técnica trimestral</li>
+          <li>Análise completa da fatura e compensação</li>
+          <li>Conferência de leitura, saldo e contas remotas</li>
+          <li>Gestão de rateio e redistribuição</li>
+          <li>Abertura de chamados e refaturamento</li>
+          <li>Atuação em ouvidoria</li>
+          <li>Reunião online mensal</li>
+          <li>Suporte remoto prioritário</li>
+        </ul>
+
+        <div class="plan-ideal">
+          <div class="plan-ideal-label">Ideal para</div>
+          <p>Quem trata a usina como patrimônio. Quer profundidade técnica + tranquilidade total com a fatura.</p>
+        </div>
+
+        <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-secondary plan-cta">Orçar Ouro</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARAÇÃO DETALHADA -->
+  <section class="comparison" id="comparacao">
+    <div class="section-header">
+      <h2>Tabela comparativa completa</h2>
+      <p>Veja exatamente o que cada plano cobre, serviço por serviço.</p>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Serviço</th>
+            <th style="text-align: center;">Bronze</th>
+            <th style="text-align: center;">Prata</th>
+            <th style="text-align: center;">Ouro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- PILAR 1 -->
+          <tr class="table-section-header">
+            <td colspan="4">PILAR 1 — EQUIPAMENTO (Sua usina funciona bem?)</td>
+          </tr>
+          <tr>
+            <td><strong>Acesso ao aplicativo/plataforma do inversor</strong></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Alertas automáticos da plataforma (padrão do fabricante)</strong></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Supervisão contínua do funcionamento da usina</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Relatório técnico mensal completo da performance</strong></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Diagnóstico técnico mensal (MPPT, strings, inversor)</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Detecção de queda de performance (indicador de falha)</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Detecção de sujidade (necessidade de limpeza)</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Alertas técnicos emitidos pela supervisão ISO</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Histórico e evolução da performance ao longo do tempo</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Auditoria técnica trimestral (curvas, eficiência, padrões)</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+
+          <!-- PILAR 2 -->
+          <tr class="table-section-header">
+            <td colspan="4">PILAR 2 — INVESTIMENTO (Seu dinheiro está rendendo?)</td>
+          </tr>
+          <tr>
+            <td><strong>Comparativo projetado × realizado</strong></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Relatório mensal de desempenho do investimento</strong></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Indicadores de economia, perdas e evolução do retorno</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Diagnóstico trimestral de performance do investimento</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Reunião online para explicação e direcionamento</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+
+          <!-- PILAR 3 -->
+          <tr class="table-section-header">
+            <td colspan="4">PILAR 3 — FATURA / COMPENSAÇÃO (A compensação chega correta?)</td>
+          </tr>
+          <tr>
+            <td><strong>Verificação básica da compensação mensal</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Conferência de leitura e saldo</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Conferência e gestão de contas remotas</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Análise completa da fatura e da compensação</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Gestão de rateio e redistribuição de créditos</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Abertura de chamados e pedidos de refaturamento</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Atuação em ouvidoria para cobranças indevidas</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+
+          <!-- SUPORTE -->
+          <tr class="table-section-header">
+            <td colspan="4">SUPORTE E COMUNICAÇÃO</td>
+          </tr>
+          <tr>
+            <td><strong>Suporte remoto (dúvidas técnicas e direcionamento)</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Suporte remoto prioritário</strong></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="uncheck">—</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Documentação e histórico organizado</strong></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+            <td style="text-align: center;"><span class="check">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+      <strong>Nota importante:</strong> Monitoramento identifica e comprova causas prováveis (sujidade, falha, queda de performance, inconsistências de compensação). Serviços físicos como limpeza, manutenção e troca de componentes podem ser contratados separadamente com terceiros, se o cliente desejar.
+    </p>
+  </section>
+
+  <!-- BPO -->
+  <section class="bpo">
+    <div class="section-header">
+      <h2>Quer também organizar o financeiro do CNPJ?</h2>
+      <p>Módulo opcional. Organização e controle do financeiro da sua empresa.</p>
+    </div>
+
+    <div class="bpo-content">
+      <div class="bpo-card">
+        <h3>O que o BPO entrega</h3>
+        <ul>
+          <li>Controle de entradas e saídas do CNPJ</li>
+          <li>Organização de centros de custo internos</li>
+          <li>Rateios financeiros (quando houver múltiplas unidades)</li>
+          <li>Relatório financeiro mensal simplificado</li>
+          <li>Rotina organizada e previsível</li>
+          <li>Visibilidade total do fluxo financeiro</li>
+          <li>Previsibilidade e controle mensal</li>
+        </ul>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem;">*BPO não inclui contabilidade. É gestão financeira e organização de rotina operacional.</p>
+      </div>
+
+      <div class="bpo-card">
+        <h3>Para quem faz sentido</h3>
+        <ul>
+          <li>Empresas com múltiplas unidades de geração</li>
+          <li>Custos espalhados em vários lugares</li>
+          <li>Gestores que querem clareza financeira total</li>
+          <li>Quem quer report mensal organizado e confiável</li>
+          <li>Operações que precisam de previsibilidade</li>
+          <li>Quem não quer o CNPJ "no escuro"</li>
+        </ul>
+        <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-primary">Incluir BPO no pacote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final-cta" id="contato">
+    <h2>Quer saber se sua usina está entregando o que deveria?</h2>
+    <p>Envie a fatura e um print do monitoramento do inversor. A gente faz uma leitura inicial sem compromisso e te mostra exatamente onde pode estar perdendo dinheiro.</p>
+    
+    <div class="final-cta-buttons">
+      <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-primary">Falar com especialista</a>
+      <a href="#planos" class="btn btn-secondary">Ver planos novamente</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Grupo ISO • Proteção para sua usina solar</p>
+    <p style="font-size: 0.8rem; margin-top: 1rem;">*Monitoramento e gestão da informação. Não inclui manutenção física, limpeza, troca de componentes ou serviços elétricos.</p>
+  </footer>
+
+</body>
+</html>
